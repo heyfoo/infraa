@@ -1,0 +1,90 @@
+Step 1: Get your environment working
+        → clang, one file compiles and runs
+
+Step 2: Pack and unpack ternary weights
+        → first real code, learn C as we go
+What do I need?
+→ store 4 ternary weights
+
+What does that reveal?
+→ I need a variable that holds raw bits
+→ that type in C is: unsigned char
+→ it holds exactly 8 bits = 4 weights
+
+What can I start with?
+→ prove I can create that variable
+→ prove the compiler accepts it
+→ prove the number makes sense
+You successfully stored 4 ternary weights
+in a single byte.
+
+w0 = -1 (00)
+w1 =  0 (01)
+w2 =  1 (10)
+w3 = -1 (00)
+
+all living inside one number: 36
+
+What do I need?
+→ get individual weights back out
+
+What does that reveal?
+→ I need to extract 2 bits at a time
+→ from a specific position in the byte
+
+What can I start with?
+→ extract just w0 first
+done using & and >>
+
+→ prove I get -1 back
+
+
+What do I need?
+→ the actual weight value (-1), not the raw bits (0)
+
+What does that reveal?
+→ I need to convert raw bits → weight value
+→ 00 becomes -1
+→ 01 becomes  0
+→ 10 becomes  1
+
+What can I start with?
+→ subtract 1 from the raw bits
+
+  00 (0) - 1 = -1 ✅
+  01 (1) - 1 =  0 ✅
+  10 (2) - 1 =  1 ✅
+
+  
+Step 3: One matrix multiply in ternary
+        → the core kernel
+What do I need?
+→ multiply weights against inputs
+
+What does that reveal?
+→ a real model has millions of weights
+→ each weight multiplies against one input value
+→ all results are summed together
+→ that sum is called a dot product
+→ that IS the matrix multiply at its core
+
+What can I start with?
+→ pack a small array of weights (16 weights = 4 bytes)
+→ create matching input values
+→ multiply and sum them
+→ print the result
+
+Step 4: Load a real model from disk
+        → file I/O, memory layout
+
+Step 5: Attention + KV cache
+        → the transformer guts
+
+Step 6: Tokenizer
+        → text in, numbers out
+
+Step 7: Sampler
+        → numbers out, text out
+
+Step 8: Agent loop
+        → wrap everything
