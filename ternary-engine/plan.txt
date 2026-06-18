@@ -99,6 +99,29 @@ What can I start with?
 → measure how fast it runs
 
 
+1024 weights    →       4,679 ns
+1,000,000,000   →   4,569,336 ns  = 4.5 seconds
+7,000,000,000   →  32,000,000 ns  = 32 seconds per layer
+
+A 7B model has 32 layers
+32 × 32 seconds = 17 minutes per token
+
+That's unusable.
+What do I need?
+→ faster dot product
+
+What does that reveal?
+→ right now we process 1 weight at a time
+→ your CPU can process 128 weights at a time
+→ we are leaving 127x speed on the table
+
+What can I start with?
+→ tell the compiler to optimize aggressively
+→ that's the easiest first step
+→ before we write any complex code
+
+
+
 Step 5: Attention + KV cache
         → the transformer guts
 
