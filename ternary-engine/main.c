@@ -27,7 +27,11 @@ int main() {
         for (int j = 0; j < 4; j++) {
             unsigned char raw = (packed[i] >> (j * 2)) & 0b11;
             int weight = raw - 1;
-            sum += weight * inputs[i * 4 + j];
+            // if  (weight ==  1) sum += inputs[i * 4 + j]; added branch here but it caused  branch misprediction.It's one of the biggest hidden costsin all of computing.
+            // else if (weight == -1) sum -= inputs[i * 4 + j];
+            float pos = weight >  0 ? inputs[i * 4 + j] : 0;//use arithmetic instead of decisions
+            float neg = weight < 0 ? inputs[i * 4 + j] : 0;//if branch had one run that was really great -> 831 ns
+            sum += pos - neg;
         }
     }
 
