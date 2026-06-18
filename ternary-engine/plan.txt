@@ -74,8 +74,30 @@ What can I start with?
 → multiply and sum them
 → print the result
 
+✅ pack weights into bytes
+✅ unpack weights from bytes
+✅ multiply weights × inputs
+✅ sum the results = dot product
+"fix my bug"
+    → numbers
+        → dot product  ← YOU BUILT THIS
+            → output number
+                → next word
 Step 4: Load a real model from disk
         → file I/O, memory layout
+What do I need?
+→ do this for millions of weights not just 16
+
+What does that reveal?
+→ we need arrays of packed bytes
+→ we need to do this fast
+→ one dot product = one neuron firing
+→ we need thousands per token
+
+What can I start with?
+→ scale up to 1024 weights
+→ measure how fast it runs
+
 
 Step 5: Attention + KV cache
         → the transformer guts
